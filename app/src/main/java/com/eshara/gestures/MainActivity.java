@@ -20,6 +20,8 @@ import java.util.List;
 
 public class MainActivity extends Activity {
     private static final int REQ = 1;
+    private static final int REQ_GAME = 2;
+    private boolean resumeWatching;
     private Button toggle;
     private LinearLayout rows;
 
@@ -28,6 +30,7 @@ public class MainActivity extends Activity {
         setContentView(R.layout.activity_main);
         toggle = findViewById(R.id.toggle);
         rows = findViewById(R.id.rows);
+        findViewById(R.id.game).setOnClickListener(v -> play());
         toggle.setOnClickListener(v -> {
             if (GestureService.running) {
                 stopService(new Intent(this, GestureService.class));
@@ -41,7 +44,22 @@ public class MainActivity extends Activity {
     @Override protected void onResume() {
         super.onResume();
         showRunning(GestureService.running);
+        if (resumeWatching) {
+            resumeWatching = false;
+            start();
+        }
         showRows();
+    }
+
+    /** The game needs the camera to itself, so the watcher stops now and comes back afterwards. */
+    private void play() {
+        if (checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
+            requestPermissions(new String[]{Manifest.permission.CAMERA}, REQ_GAME);
+            return;
+        }
+        resumeWatching = GestureService.running;
+        stopService(new Intent(this, GestureService.class));
+        startActivity(new Intent(this, GameActivity.class));
     }
 
     private void showRunning(boolean on) { toggle.setText(on ? R.string.stop : R.string.start); }
@@ -65,8 +83,11 @@ public class MainActivity extends Activity {
 
     @Override public void onRequestPermissionsResult(int code, String[] permissions, int[] results) {
         super.onRequestPermissionsResult(code, permissions, results);
-        if (code != REQ || results.length == 0) return;
-        if (checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) start();
+        if (results.length == 0) return;
+        if (checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
+            if (code == REQ_GAME) play();
+            else start();
+        }
         else Toast.makeText(this, R.string.need_camera, Toast.LENGTH_LONG).show();
     }
 
