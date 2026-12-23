@@ -1,0 +1,20 @@
+// Downloads Google's hand-gesture model once, before the first build.
+def modelUrl = "https://huggingface.co/litert-community/MediaPipe-GestureRecognizer/resolve/main/gesture_recognizer.task"
+def modelFile = file("src/main/assets/gesture_recognizer.task")
+
+def downloadModel = tasks.register("downloadModel") {
+    outputs.file(modelFile)
+    onlyIf { !modelFile.exists() }
+    doLast {
+        modelFile.parentFile.mkdirs()
+        def part = new File(modelFile.parentFile.parentFile, "model.part")
+        try {
+            new URL(modelUrl).withInputStream { i -> part.withOutputStream { o -> o << i } }
+        } catch (IOException e) {
+            part.delete()
+            throw new GradleException("Could not download the model. Download it by hand from " + modelUrl + " and put it in app/src/main/assets/", e)
+        }
+        if (!part.renameTo(modelFile)) throw new GradleException("Could not save " + modelFile)
+    }
+}
+tasks.matching { it.name == "preBuild" }.configureEach { dependsOn(downloadModel) }

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">إشارة</string>
+    <string name="how">ارفع كفك قدام الكاميرا لحد ما تظهر كلمة «مستني إشارتك»، وبعدها اعمل الإشارة. معاك 5 ثواني.</string>
+    <string name="start">تشغيل</string>
+    <string name="stop">إيقاف</string>
+    <string name="mapping">كل إشارة تفتح إيه؟</string>
+    <string name="none">مش مربوطة</string>
+    <string name="waiting">✋ مستني إشارتك</string>
+    <string name="unmapped">%1$s مش مربوطة بتطبيق</string>
+    <string name="running">بيراقب إشارات إيدك</string>
+    <string name="need_camera">لازم تسمح بالكاميرا عشان التطبيق يشتغل. افتح الإعدادات واسمح بيها.</string>
+    <string name="need_overlay">فعّل «الظهور فوق التطبيقات» لتطبيق إشارة، وارجع دوس تشغيل تاني.</string>
+    <string name="camera_error">الكاميرا أو ملف التعرف مش شغال: %1$s</string>
+</resources>

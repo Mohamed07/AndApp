@@ -1,0 +1,33 @@
+plugins { id "com.android.application" }
+
+android {
+    namespace "com.eshara.gestures"
+    compileSdk 35
+    defaultConfig {
+        applicationId "com.eshara.gestures"
+        minSdk 28
+        targetSdk 34
+        versionCode 1
+        versionName "1.0"
+        ndk { abiFilters "arm64-v8a", "armeabi-v7a" }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    androidResources { noCompress "task" }
+}
+
+dependencies {
+    // Pinned on purpose: "latest.release" can pick the old, misnumbered 0.20230731 build.
+    implementation "com.google.mediapipe:tasks-vision:0.10.26"
+    def camerax = "1.4.1"
+    implementation "androidx.camera:camera-core:$camerax"
+    implementation "androidx.camera:camera-camera2:$camerax"
+    implementation "androidx.camera:camera-lifecycle:$camerax"
+    implementation "androidx.lifecycle:lifecycle-service:2.8.7"
+    implementation "com.google.guava:guava:33.0.0-android"
+    testImplementation "junit:junit:4.13.2"
+}
+
+apply from: "model.gradle"
